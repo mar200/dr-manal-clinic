@@ -1,0 +1,1717 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #302923;
+  background: #faf8f4;
+  --bg: #faf8f4;
+  --dark: #302923;
+  --brown: #987254;
+  --muted: #81766b;
+  --gold: #b49368;
+  --line: #e5ded5;
+  --serif: 'Playfair Display', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  min-height: 100svh;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(37, 29, 24, 0.70) 0%,
+      rgba(37, 29, 24, 0.46) 42%,
+      rgba(37, 29, 24, 0.06) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(37, 29, 24, 0.38),
+      transparent 28%,
+      transparent 75%,
+      rgba(37, 29, 24, 0.20)
+    );
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 105px;
+  padding: 12px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand img {
+  width: 125px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-nav a {
+  color: white;
+  font-size: 11px;
+  transition: opacity 0.2s;
+}
+
+.main-nav a:hover {
+  opacity: 0.65;
+}
+
+.header-cta {
+  color: white;
+  border: 1px solid rgba(255,255,255,0.65);
+  padding: 14px 18px;
+  font-size: 10px;
+  display: flex;
+  gap: 18px;
+  transition: background 0.2s;
+}
+
+.header-cta:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(650px, 65%);
+  margin-left: 8%;
+  padding-top: 75px;
+  text-align: left;
+}
+
+.hero-content .eyebrow {
+  display: block;
+  text-align: left;
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #e3c8a9;
+}
+
+.hero-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 7.5vw, 100px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -3px;
+  margin: 28px 0;
+  padding: 0;
+  text-align: left;
+}
+
+.hero-content h1 em {
+  color: #e6c9a8;
+  font-weight: 400;
+}
+
+.hero-content p {
+  max-width: 410px;
+  margin: 0;
+  color: rgba(255,255,255,0.86);
+  font-size: 13px;
+  line-height: 2;
+  text-align: left;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  background: #f2e7d9;
+  color: #302923;
+  padding: 17px 22px;
+  font-size: 10px;
+  transition: 0.25s;
+}
+
+.primary-button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.hero-link {
+  color: white;
+  font-size: 11px;
+  display: flex;
+  gap: 12px;
+}
+
+/* =========================================
+   HERO BOTTOM
+========================================= */
+
+.hero-bottom {
+  position: absolute;
+  z-index: 2;
+  bottom: 35px;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: rgba(255,255,255,0.8);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.hero-star {
+  color: #e6c9a8;
+  font-size: 17px;
+}
+
+.hero-location {
+  margin-left: auto;
+}
+
+/* =========================================
+   INTRO STRIP
+========================================= */
+
+.intro-strip {
+  min-height: 85px;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  background: #eee7df;
+  color: #756657;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+
+.intro-strip span:nth-child(even) {
+  color: var(--gold);
+  font-size: 18px;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.section {
+  padding: 110px 10%;
+}
+
+.section-label {
+  color: var(--brown);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 55px;
+  display: block;
+}
+
+.section h2,
+.contact-section h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.section h2 em,
+.contact-section h2 em {
+  color: var(--brown);
+  font-weight: 400;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 12%;
+  align-items: center;
+}
+
+.about-layout h2 {
+  margin-top: 22px;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+  margin-bottom: 20px;
+}
+
+.about-section {
+  background: var(--bg);
+}
+
+/* =========================================
+   TREATMENTS
+========================================= */
+
+.treatments-section {
+  background: #f0ebe4;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading p {
+  max-width: 330px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.treatment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.treatment-card {
+  background: var(--bg);
+  padding: 30px;
+  min-height: 300px;
+  border: 1px solid var(--line);
+  transition: 0.25s;
+}
+
+.treatment-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-number {
+  color: var(--brown);
+  font-size: 10px;
+}
+
+.card-symbol {
+  display: block;
+  font-size: 25px;
+  color: var(--gold);
+  margin: 35px 0 20px;
+}
+
+.treatment-card h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.treatment-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.treatment-card a {
+  display: inline-flex;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RESULTS
+========================================= */
+
+.results-section {
+  background: var(--bg);
+}
+
+.results-content {
+  max-width: 600px;
+  text-align: center;
+  margin: 0 auto 50px;
+}
+
+.results-content h2 {
+  margin: 25px 0;
+}
+
+.results-content p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.results-placeholder {
+  width: 100%;
+  min-width: 0;
+  min-height: 260px;
+  background: #eee7df;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #756657;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 35px 25px;
+  overflow: hidden;
+}
+
+.placeholder-star {
+  font-size: 32px;
+  color: var(--gold);
+}
+
+.results-placeholder p {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* =========================================
+   BEFORE & AFTER GALLERY
+========================================= */
+
+.public-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 18px;
+  width: 100%;
+  max-width: 1250px;
+  margin: 20px auto 0;
+  text-align: left;
+}
+
+.public-result-card {
+  min-width: 0;
+  width: 100%;
+}
+
+.comparison-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d9d0c7;
+  cursor: ew-resize;
+  isolation: isolate;
+}
+
+.comparison-before,
+.comparison-after-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.comparison-after-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.comparison-label {
+  position: absolute;
+  top: 13px;
+  z-index: 3;
+  padding: 7px 10px;
+  background: rgba(48, 41, 35, 0.65);
+  color: white;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.comparison-label-before {
+  left: 12px;
+}
+
+.comparison-label-after {
+  right: 12px;
+}
+
+.comparison-divider {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.comparison-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #987254;
+  color: white;
+  font-size: 17px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.comparison-range {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.comparison-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.comparison-range::-webkit-slider-thumb {
+  width: 30px;
+  height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.comparison-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.comparison-range::-moz-range-thumb {
+  width: 30px;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+
+.public-result-info {
+  padding: 13px 2px 5px;
+  letter-spacing: 0;
+}
+
+.public-result-info > span {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: #917e6b;
+  text-transform: uppercase;
+}
+
+.public-result-info h3 {
+  margin: 7px 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--dark);
+}
+
+.public-result-info p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.gallery-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 30px;
+  letter-spacing: 1.5px;
+  color: #756657;
+  width: 100%;
+}
+
+.gallery-navigation button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #bba995;
+  border-radius: 50%;
+  background: transparent;
+  color: #756657;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.gallery-navigation button:hover:not(:disabled) {
+  background: #987254;
+  color: white;
+  border-color: #987254;
+}
+
+.gallery-navigation button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.gallery-navigation span {
+  font-size: 9px;
+}
+
+/* =========================================
+   CLINIC WELCOME
+========================================= */
+
+.clinic-welcome-section {
+  padding: 110px 10% 95px;
+  background: #faf8f4;
+}
+
+.clinic-welcome-heading {
+  max-width: 680px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.clinic-welcome-heading h2,
+.doctor-profile-copy h2 {
+  margin: 22px 0;
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.clinic-welcome-heading h2 em,
+.doctor-profile-copy h2 em {
+  color: var(--brown);
+  font-weight: 400;
+}
+
+.clinic-welcome-heading p {
+  max-width: 450px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.clinic-panorama-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 43vw, 560px);
+  overflow: hidden;
+  background: #e9dfd5;
+}
+
+.clinic-panorama-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.clinic-panorama-caption {
+  position: absolute;
+  left: 25px;
+  right: 25px;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+
+.clinic-image-note {
+  margin: 12px 0 0;
+  color: #9a8d80;
+  font-size: 9px;
+  text-align: right;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   EDITORIAL TREATMENT LIST
+========================================= */
+
+.editorial-treatment-list {
+  border-top: 1px solid var(--line);
+}
+
+.editorial-treatment-item {
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr) 180px 35px;
+  align-items: center;
+  gap: 28px;
+  min-height: 190px;
+  padding: 24px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s ease, padding 0.25s ease;
+}
+
+.editorial-treatment-item:hover {
+  padding-left: 22px;
+  background: rgba(255,255,255,0.42);
+}
+
+.editorial-treatment-number {
+  align-self: start;
+  padding-top: 9px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.editorial-treatment-copy > span {
+  color: var(--brown);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.editorial-treatment-copy h3 {
+  margin: 10px 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(23px, 2.7vw, 34px);
+  font-weight: 400;
+  color: var(--dark);
+}
+
+.editorial-treatment-copy p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.editorial-treatment-item > img {
+  display: block;
+  width: 180px;
+  height: 125px;
+  object-fit: cover;
+}
+
+.editorial-treatment-symbol {
+  width: 180px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9dfd5;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 38px;
+}
+
+.editorial-treatment-arrow {
+  color: var(--brown);
+  font-size: 18px;
+  text-align: right;
+}
+
+/* =========================================
+   DOCTOR PROFILE
+========================================= */
+
+.doctor-profile-section {
+  padding: 115px 10%;
+  background: #f0ebe4;
+}
+
+.doctor-profile-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 95px;
+}
+
+.doctor-profile-image-wrap {
+  position: relative;
+  max-width: 350px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbb79f;
+  background: rgba(250,248,244,0.5);
+}
+
+.doctor-profile-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.doctor-image-caption {
+  display: block;
+  padding: 13px 5px 2px;
+  color: #8a725c;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.doctor-profile-copy h2 {
+  margin: 20px 0 25px;
+}
+
+.doctor-profile-copy h3 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--dark);
+}
+
+.doctor-profile-copy > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.doctor-profile-divider {
+  width: 65px;
+  height: 1px;
+  margin: 30px 0 20px;
+  background: var(--gold);
+}
+
+.doctor-profile-note {
+  color: var(--brown);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.doctor-profile-copy .doctor-credentials-note {
+  max-width: 450px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.doctor-contact-link {
+  display: inline-flex;
+  gap: 15px;
+  margin-top: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--brown);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-section {
+  padding: 120px 10%;
+  text-align: center;
+  background: #e9dfd5;
+}
+
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.contact-heading h2 {
+  margin: 22px 0;
+}
+
+.contact-heading p {
+  max-width: 430px;
+  line-height: 1.9;
+  margin: 0 auto 32px;
+}
+
+.contact-section .primary-button {
+  background: var(--dark);
+  color: white;
+}
+
+.contact-section p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.contact-details {
+  border-top: 1px solid rgba(48, 41, 35, 0.2);
+  text-align: left;
+}
+
+.contact-item {
+  padding: 27px 0;
+  border-bottom: 1px solid rgba(48, 41, 35, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  opacity: 0.6;
+}
+
+.contact-item a {
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+  font-size: 16px;
+  transition: opacity 0.3s ease;
+}
+
+.contact-item a:hover {
+  opacity: 0.55;
+}
+
+.contact-item p {
+  margin: -5px 0 0;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.contact-phone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 25px;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+  transition: opacity 0.3s ease;
+}
+
+.contact-phone span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.contact-phone:hover {
+  opacity: 0.65;
+}
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+.floating-whatsapp {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 40px;
+  background: #302923;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.16);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-4px);
+  background: #574538;
+}
+
+.whatsapp-icon {
+  font-size: 19px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  background: var(--dark);
+  color: white;
+  padding: 30px 7%;
+  min-height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.site-footer .brand img {
+  width: 115px;
+}
+
+.site-footer p {
+  color: #c9b9a9;
+  font-family: var(--serif);
+  font-size: 14px;
+}
+
+.site-footer > span {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #c9b9a9;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .public-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 850px;
+  }
+
+  .doctor-profile-inner {
+    gap: 55px;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-nav {
+    gap: 16px;
+  }
+
+  .hero-content {
+    margin-left: 8%;
+  }
+
+  .section {
+    padding: 85px 7%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* COMPACT ONE-ROW HEADER */
+
+  .site-header {
+    min-height: 0;
+    height: 54px;
+    padding: 4px 5%;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+  }
+
+  .brand img {
+    width: 58px;
+    height: 42px;
+  }
+
+  .site-header > .header-cta {
+    display: none;
+  }
+
+  .main-nav {
+    order: 0;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .main-nav a {
+    flex: 0 0 auto;
+    font-size: 7px;
+    white-space: nowrap;
+  }
+
+  /* HALF-SCREEN HERO IMAGE */
+
+  .hero {
+    height: 55svh;
+    min-height: 340px;
+    max-height: 460px;
+    background-position: center 30%;
+    justify-content: center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(37, 29, 24, 0.66) 0%,
+        rgba(37, 29, 24, 0.42) 55%,
+        rgba(37, 29, 24, 0.12) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(37, 29, 24, 0.28),
+        transparent 55%,
+        rgba(37, 29, 24, 0.22)
+      );
+  }
+
+  .hero-content {
+    width: 86%;
+    max-width: 420px;
+    margin-left: 7%;
+    padding-top: 42px;
+  }
+
+  .hero-content .eyebrow {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -1.3px;
+    margin: 12px 0;
+  }
+
+  .hero-content p {
+    max-width: 300px;
+    font-size: 9px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 14px;
+    margin-top: 17px;
+  }
+
+  .primary-button {
+    gap: 12px;
+    padding: 11px 14px;
+    font-size: 8px;
+  }
+
+  .hero-link {
+    gap: 7px;
+    font-size: 8px;
+  }
+
+  .hero-bottom {
+    display: none;
+  }
+
+  /* INTRO STRIP */
+
+  .intro-strip {
+    min-height: 0;
+    padding: 16px 6%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    font-size: 7px;
+    line-height: 1.6;
+    letter-spacing: 0.8px;
+    text-align: center;
+  }
+
+  .intro-strip span:nth-child(even) {
+    font-size: 12px;
+  }
+
+  /* GENERAL SECTIONS */
+
+  .section {
+    padding: 54px 7%;
+  }
+
+  .section-label {
+    margin-bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+  }
+
+  .section h2,
+  .contact-section h2,
+  .clinic-welcome-heading h2,
+  .doctor-profile-copy h2 {
+    font-size: clamp(32px, 8.8vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.7px;
+  }
+
+  /* ABOUT */
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-layout h2 {
+    margin-top: 10px;
+  }
+
+  .about-copy p {
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 13px;
+  }
+
+  /* TREATMENTS */
+
+  .section-heading {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .section-heading p {
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .treatment-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .treatment-card {
+    min-height: 0;
+    padding: 19px 18px;
+  }
+
+  .card-number {
+    font-size: 9px;
+  }
+
+  .card-symbol {
+    margin: 15px 0 10px;
+    font-size: 21px;
+  }
+
+  .treatment-card h3 {
+    margin: 8px 0;
+    font-size: 21px;
+  }
+
+  .treatment-card p {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .treatment-card a {
+    margin-top: 12px;
+    font-size: 9px;
+  }
+
+  /* CLINIC WELCOME */
+
+  .clinic-welcome-section {
+    padding: 54px 7%;
+  }
+
+  .clinic-welcome-heading {
+    margin-bottom: 23px;
+  }
+
+  .clinic-welcome-heading h2 {
+    margin: 14px 0;
+  }
+
+  .clinic-welcome-heading p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .clinic-panorama-frame {
+    height: 220px;
+  }
+
+  .clinic-panorama-frame img {
+    object-position: center;
+  }
+
+  .clinic-panorama-caption {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 7px;
+    font-size: 6px;
+    letter-spacing: 0.6px;
+  }
+
+  .clinic-image-note {
+    margin-top: 8px;
+    font-size: 7px;
+    line-height: 1.5;
+  }
+
+  /* EDITORIAL TREATMENTS */
+
+  .editorial-treatment-item {
+    grid-template-columns: 20px minmax(0, 1fr) 15px;
+    gap: 8px;
+    min-height: 0;
+    padding: 15px 0;
+  }
+
+  .editorial-treatment-item > img,
+  .editorial-treatment-symbol {
+    display: none;
+  }
+
+  .editorial-treatment-number {
+    padding-top: 5px;
+    font-size: 8px;
+  }
+
+  .editorial-treatment-copy > span {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .editorial-treatment-copy h3 {
+    margin: 6px 0;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .editorial-treatment-copy p {
+    font-size: 9px;
+    line-height: 1.65;
+  }
+
+  .editorial-treatment-arrow {
+    font-size: 14px;
+  }
+
+  /* BEFORE & AFTER */
+
+  .results-content {
+    margin-bottom: 24px;
+  }
+
+  .results-content h2 {
+    margin: 14px 0;
+  }
+
+  .results-content p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .results-placeholder {
+    min-height: 190px;
+    padding: 22px 15px;
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .placeholder-star {
+    font-size: 25px;
+  }
+
+  .public-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 9px;
+    margin-top: 12px;
+  }
+
+  .comparison-frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .comparison-label {
+    top: 6px;
+    padding: 4px 5px;
+    font-size: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .comparison-label-before {
+    left: 5px;
+  }
+
+  .comparison-label-after {
+    right: 5px;
+  }
+
+  .comparison-handle {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .public-result-info {
+    padding: 8px 1px 3px;
+  }
+
+  .public-result-info > span {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+
+  .public-result-info h3 {
+    margin: 5px 0;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .public-result-info p {
+    font-size: 8px;
+    line-height: 1.55;
+  }
+
+  .gallery-navigation {
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .gallery-navigation button {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+  }
+
+  .gallery-navigation span {
+    font-size: 8px;
+  }
+
+  /* DOCTOR PROFILE */
+
+  .doctor-profile-section {
+    padding: 54px 7%;
+  }
+
+  .doctor-profile-inner {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .doctor-profile-image-wrap {
+    width: 65%;
+    max-width: 205px;
+    margin: 0 auto;
+    padding: 9px;
+  }
+
+  .doctor-image-caption {
+    padding: 9px 3px 1px;
+    font-size: 7px;
+  }
+
+  .doctor-profile-copy h2 {
+    margin: 13px 0 17px;
+    font-size: 36px;
+  }
+
+  .doctor-profile-copy h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+  }
+
+  .doctor-profile-copy > p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .doctor-profile-divider {
+    margin: 20px 0 14px;
+  }
+
+  .doctor-profile-note {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .doctor-profile-copy .doctor-credentials-note {
+    font-size: 10px;
+  }
+
+  .doctor-contact-link {
+    margin-top: 12px;
+    font-size: 9px;
+  }
+
+  /* CONTACT */
+
+  .contact-section {
+    padding: 54px 7%;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .contact-heading h2 {
+    margin: 14px 0;
+  }
+
+  .contact-heading p {
+    font-size: 10px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .contact-section p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .contact-details {
+    width: 100%;
+  }
+
+  .contact-item {
+    padding: 15px 0;
+    gap: 7px;
+  }
+
+  .contact-label {
+    font-size: 8px;
+    letter-spacing: 1.8px;
+  }
+
+  .contact-item a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+
+  .contact-item p {
+    font-size: 10px;
+  }
+
+  .contact-phone {
+    margin-top: 16px;
+    font-size: 13px;
+  }
+
+  .contact-phone span {
+    font-size: 9px;
+  }
+
+  /* WHATSAPP */
+
+  .floating-whatsapp {
+    right: 12px;
+    bottom: 12px;
+    gap: 7px;
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+
+  .whatsapp-icon {
+    font-size: 16px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    min-height: 0;
+    padding: 22px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .site-footer .brand img {
+    width: 88px;
+    height: 52px;
+  }
+
+  .site-footer p {
+    margin: 3px 0;
+    font-size: 12px;
+  }
+
+  .site-footer > span {
+    font-size: 7px;
+    line-height: 1.7;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .site-header {
+    padding-left: 4%;
+    padding-right: 4%;
+    gap: 6px;
+  }
+
+  .brand img {
+    width: 52px;
+    height: 38px;
+  }
+
+  .main-nav {
+    gap: 8px;
+  }
+
+  .main-nav a {
+    font-size: 6.5px;
+  }
+
+  .hero {
+    height: 55svh;
+    min-height: 320px;
+    max-height: 420px;
+  }
+
+  .hero-content {
+    width: 86%;
+    padding-top: 38px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+    margin: 10px 0;
+  }
+
+  .hero-content p {
+    font-size: 8px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .primary-button {
+    padding: 10px 12px;
+    font-size: 7px;
+  }
+
+  .public-results-grid {
+    gap: 14px 7px;
+  }
+
+  .public-result-info h3 {
+    font-size: 12px;
+  }
+
+  .public-result-info p {
+    font-size: 7px;
+  }
+}
