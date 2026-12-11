@@ -1,5 +1,4 @@
 
-import Admin from './admin/Admin'
 import Treatments from './Treatments'
 import { useEffect, useState } from 'react'
 import './App.css'
@@ -13,13 +12,14 @@ import {
   subscribeClinicData,
 } from './data/clinicData'
 
+const BASE_PATH = '/dr-manal-clinic'
 const clinicPhone = '+961 3 831 415'
 const whatsappLink = 'https://wa.me/9613831415'
 const GALLERY_STORAGE_KEY = 'drManalClinicGallery'
 
 function Brand() {
   return (
-    <a className="brand" href="/#home">
+    <a className="brand" href={`${BASE_PATH}/#home`}>
       <img src={clinicLogo} alt="Clinic logo" />
     </a>
   )
@@ -159,8 +159,10 @@ function App() {
   const currentPath =
     window.location.pathname.replace(/\/+$/, '') || '/'
 
-  if (currentPath === '/admin') return <Admin />
-  if (currentPath === '/treatments') return <Treatments />
+  // Public customer-facing treatments page
+  if (currentPath === `${BASE_PATH}/treatments`) {
+    return <Treatments />
+  }
 
   return (
     <>
@@ -176,11 +178,11 @@ function App() {
           <Brand />
 
           <nav className="main-nav">
-            <a href="#home">Home</a>
-            <a href="#clinic-welcome">The Clinic</a>
-            <a href="#treatments">Treatments</a>
-            <a href="#results">Results</a>
-            <a href="#contact">Contact</a>
+            <a href={`${BASE_PATH}/#home`}>Home</a>
+            <a href={`${BASE_PATH}/#clinic-welcome`}>The Clinic</a>
+            <a href={`${BASE_PATH}/treatments`}>Treatments</a>
+            <a href={`${BASE_PATH}/#results`}>Results</a>
+            <a href={`${BASE_PATH}/#contact`}>Contact</a>
           </nav>
 
           <a href="#contact" className="header-cta">
@@ -206,7 +208,7 @@ function App() {
           </p>
 
           <div className="hero-actions">
-            <a href="#treatments" className="primary-button">
+            <a href={`${BASE_PATH}/treatments`} className="primary-button">
               Explore Treatments <span>↗</span>
             </a>
 
@@ -283,7 +285,7 @@ function App() {
           {categoryFeatures.length === 0 ? (
             <div className="homepage-treatments-empty">
               <p>Our treatments will be available here soon.</p>
-              <a href="/treatments">
+              <a href={`${BASE_PATH}/treatments`}>
                 Explore our treatments <span>→</span>
               </a>
             </div>
@@ -292,7 +294,7 @@ function App() {
               {categoryFeatures.map((category, index) => (
                 <a
                   className="editorial-treatment-item"
-                  href={`/treatments#${encodeURIComponent(category.treatment.id)}`}
+                  href={`${BASE_PATH}/treatments#${encodeURIComponent(category.treatment.id)}`}
                   key={category.id}
                 >
                   <span className="editorial-treatment-number">
@@ -323,7 +325,10 @@ function App() {
             </div>
           )}
 
-          <a className="all-treatments-link" href="/treatments">
+          <a
+            className="all-treatments-link"
+            href={`${BASE_PATH}/treatments`}
+          >
             Explore all treatments <span>↗</span>
           </a>
         </section>
@@ -452,7 +457,7 @@ function App() {
           </div>
         </section>
 
-        {/* DOCTOR PROFILE — AT THE END OF THE HOMEPAGE */}
+        {/* DOCTOR PROFILE */}
         <section className="doctor-profile-section" id="about">
           <div className="doctor-profile-inner">
             <div className="doctor-profile-image-wrap">

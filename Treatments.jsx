@@ -8,6 +8,7 @@ import {
   subscribeClinicData,
 } from './data/clinicData'
 
+const BASE_PATH = '/dr-manal-clinic'
 const whatsappLink = 'https://wa.me/9613831415'
 
 function TreatmentModal({ item, category, onClose }) {
@@ -208,7 +209,11 @@ function Treatments() {
 
     if (matchingTreatment) {
       setSelectedTreatment(matchingTreatment)
-      window.history.replaceState(null, '', '/treatments')
+      window.history.replaceState(
+        null,
+        '',
+        `${BASE_PATH}/treatments`
+      )
       return
     }
 
@@ -229,16 +234,18 @@ function Treatments() {
   return (
     <div className="treatments-page">
       <header className="treatments-header">
-        <a className="treatments-brand" href="/#home">
+        <a className="treatments-brand" href={`${BASE_PATH}/#home`}>
           <img src={clinicLogo} alt="Clinic logo" />
         </a>
 
         <nav className="treatments-nav">
-          <a href="/#home">Home</a>
-          <a href="/#clinic-welcome">The Clinic</a>
-          <a className="active" href="/treatments">Treatments</a>
-          <a href="/#results">Results</a>
-          <a href="/#contact">Contact</a>
+          <a href={`${BASE_PATH}/#home`}>Home</a>
+          <a href={`${BASE_PATH}/#clinic-welcome`}>The Clinic</a>
+          <a className="active" href={`${BASE_PATH}/treatments`}>
+            Treatments
+          </a>
+          <a href={`${BASE_PATH}/#results`}>Results</a>
+          <a href={`${BASE_PATH}/#contact`}>Contact</a>
         </nav>
 
         <a
@@ -399,7 +406,7 @@ function Treatments() {
       </main>
 
       <footer className="treatments-footer">
-        <a href="/#home">
+        <a href={`${BASE_PATH}/#home`}>
           <img src={clinicLogo} alt="Clinic logo" />
         </a>
 
